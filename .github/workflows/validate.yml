@@ -1,0 +1,65 @@
+name: Validate work pet atlas
+on:
+  push:
+    branches: [main]
+    paths: ['Spirit_Cat_Action_Atlas.png', 'Atlas_layout.json', '.github/workflows/validate.yml']
+  pull_request:
+    branches: [main]
+    paths: ['Spirit_Cat_Action_Atlas.png', 'Atlas_layout.json', '.github/workflows/validate.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  atlas-smoke-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install image decoder
+        run: python -m pip install Pillow==13.0.0
+      - name: Validate the atlas and its metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+
+          spec = json.loads(Path("Atlas_layout.json").read_text(encoding="utf-8"))
+          assert spec["texture"] == "Spirit_Cat_Action_Atlas.png", "incorrect atlas filename"
+          assert (spec["columns"], spec["rows"]) == (8, 11), "incorrect grid"
+          assert (spec["frameWidth"], spec["frameHeight"]) == (192, 208), "incorrect cell size"
+          assert (spec["width"], spec["height"]) == (1536, 2288), "incorrect image dimensions"
+
+          states = ("idle", "movingRight", "movingLeft", "greeting", "hop", "sad", "waiting", "working", "review")
+          animations = spec["animationRows"]
+          assert set(animations) == set(states), "expected nine animation states"
+          counts = []
+          for row, name in enumerate(states):
+              state = animations[name]
+              durations = state["durationsMs"]
+              assert state["row"] == row, f"{name}: unexpected row"
+              assert 1 <= len(durations) <= 8, f"{name}: invalid frame count"
+              assert all(type(ms) is int and ms > 0 for ms in durations), f"{name}: invalid duration"
+              counts.append(len(durations))
+          assert spec["gaze"]["rows"] == [9, 10], "incorrect pose rows"
+          assert spec["gaze"]["anglesClockwiseFromUp"] == [i * 22.5 for i in range(16)], "incorrect direction angles"
+          counts.extend((8, 8))
+
+          with Image.open(spec["texture"]) as im:
+              assert im.format == "PNG" and im.mode == "RGBA", "expected an RGBA PNG"
+              assert im.size == (1536, 2288), "PNG size does not match metadata"
+              alpha = im.getchannel("A")
+              for row, count in enumerate(counts):
+                  for col in range(8):
+                      box = (col * 192, row * 208, (col + 1) * 192, (row + 1) * 208)
+                      occupied = alpha.crop(box).getbbox() is not None
+                      assert occupied == (col < count), f"row {row}, column {col}: unexpected transparency"
+          print(f"9 animation states, 16 directions, {sum(counts)} occupied cells validated")
+          PY
