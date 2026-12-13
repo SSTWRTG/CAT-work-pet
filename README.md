@@ -32,3 +32,8 @@ Wisp 是一只安静的小猫，名字来自 WRTG 的一句暗号：When Roads T
 - 这份仓库是可编辑素材，不包含自动安装或更换头像的程序。六帧待机已做过无损导出与改时长测试。
 
 要找会冒像素余烬的独立动画？去 [CAT-normal](https://github.com/SSTWRTG/CAT-normal)。
+
+## 许可
+
+- 本仓库的自有代码、配置与说明采用 [MIT](LICENSE)。第三方软件与依赖仍适用各自的许可证。
+- Wisp 原创工作宠物动作图和衍生的原创 Wisp 动画采用 [CC BY 4.0](LICENSE-ASSETS.md)。使用或再发布时，请保留署名和来源，并注明你的改动。
