@@ -1,7 +1,7 @@
-# 灵魂小猫 · 工作宠物版
+# Wisp · 工作宠物版
 **CAT-work-pet** · ChatGPT Work 角色素材
 
-小猫在待机时轻轻呼吸，不带漂浮余烬。工作时舔爪，等待时向左歪头，休息时闭眼趴睡；也保留了原地踏步、小跳和带爱心舌尖的喵叫。
+Wisp 是一只安静的小猫，名字来自 WRTG 的一句暗号：When Roads Turn Grey。它在待机时轻轻呼吸，不带漂浮余烬。工作时舔爪，等待时向左歪头，休息时闭眼趴睡；也保留了原地踏步、小跳和带爱心舌尖的喵叫。
 
 **9 组动作 · 16 个视线方向 · 73 格有效画面**
 
@@ -13,14 +13,14 @@
 
 ## 快速开始
 
-1. 打开 [无损透明动作图](Spirit_Cat_Action_Atlas.png)。在像素编辑器里把网格设为 **192 × 208**。
-2. 打开 [Atlas_layout.json](Atlas_layout.json)。`row` 是动作行号，`durationsMs` 是从左到右每帧的毫秒数。
+1. 打开 [无损透明动作图](Wisp_Action_Atlas.png)。在像素编辑器里把网格设为 **192 × 208**。
+2. 打开 [Wisp_Atlas_Layout.json](Wisp_Atlas_Layout.json)。`row` 是动作行号，`durationsMs` 是从左到右每帧的毫秒数。
 3. 想先试一个动作，就取第 0 行前 6 格。原版待机一轮 **1.10 秒**，要试节奏，可以在自定义播放器读取的配置副本里调整 `durationsMs`。修改 JSON 不会改变 ChatGPT 内置播放器的节奏。
 
 <details>
 <summary>展开查看完整动作图</summary>
 
-<p><img src="Spirit_Cat_Action_Atlas.png" width="420" alt="工作宠物版灵魂小猫的无损透明动作图，8 列、11 行"></p>
+<p><img src="Wisp_Action_Atlas.png" width="420" alt="工作宠物版 Wisp 的无损透明动作图，8 列、11 行"></p>
 
 </details>
 

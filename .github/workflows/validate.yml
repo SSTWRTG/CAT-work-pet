@@ -2,10 +2,10 @@ name: Validate work pet atlas
 on:
   push:
     branches: [main]
-    paths: ['Spirit_Cat_Action_Atlas.png', 'Atlas_layout.json', '.github/workflows/validate.yml']
+    paths: ['Wisp_Action_Atlas.png', 'Wisp_Atlas_Layout.json', '.github/workflows/validate.yml']
   pull_request:
     branches: [main]
-    paths: ['Spirit_Cat_Action_Atlas.png', 'Atlas_layout.json', '.github/workflows/validate.yml']
+    paths: ['Wisp_Action_Atlas.png', 'Wisp_Atlas_Layout.json', '.github/workflows/validate.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,8 +31,8 @@ jobs:
           from pathlib import Path
           from PIL import Image
 
-          spec = json.loads(Path("Atlas_layout.json").read_text(encoding="utf-8"))
-          assert spec["texture"] == "Spirit_Cat_Action_Atlas.png", "incorrect atlas filename"
+          spec = json.loads(Path("Wisp_Atlas_Layout.json").read_text(encoding="utf-8"))
+          assert spec["texture"] == "Wisp_Action_Atlas.png", "incorrect atlas filename"
           assert (spec["columns"], spec["rows"]) == (8, 11), "incorrect grid"
           assert (spec["frameWidth"], spec["frameHeight"]) == (192, 208), "incorrect cell size"
           assert (spec["width"], spec["height"]) == (1536, 2288), "incorrect image dimensions"
