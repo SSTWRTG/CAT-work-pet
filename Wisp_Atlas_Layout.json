@@ -11,12 +11,20 @@
       "row": 0,
       "name": "轻呼吸待机",
       "durationsMs": [
-        280,
-        110,
-        110,
+        270,
         140,
-        140,
-        320
+        180,
+        220,
+        120,
+        170
+      ],
+      "sourceSampleMs": [
+        0,
+        1320,
+        1960,
+        2040,
+        2200,
+        2320
       ]
     },
     "movingRight": {
@@ -31,6 +39,16 @@
         120,
         120,
         220
+      ],
+      "sourceSampleMs": [
+        115,
+        235,
+        355,
+        475,
+        595,
+        715,
+        835,
+        955
       ]
     },
     "movingLeft": {
@@ -45,27 +63,50 @@
         120,
         120,
         220
+      ],
+      "sourceSampleMs": [
+        115,
+        235,
+        355,
+        475,
+        595,
+        715,
+        835,
+        955
       ]
     },
     "greeting": {
       "row": 3,
-      "name": "喵叫 · 全身联动与双帧爱心舌尖",
+      "name": "爱心喵叫 · 前侧尾尖轻抬后落回",
       "durationsMs": [
-        140,
-        140,
-        140,
-        280
+        180,
+        160,
+        200,
+        180
+      ],
+      "sourceSampleMs": [
+        130,
+        314,
+        468,
+        756
       ]
     },
     "hop": {
       "row": 4,
       "name": "原地小跳 · 低弧线",
       "durationsMs": [
-        140,
-        140,
-        140,
-        140,
-        280
+        120,
+        100,
+        100,
+        120,
+        220
+      ],
+      "sourceSampleMs": [
+        115,
+        250,
+        400,
+        542,
+        656
       ]
     },
     "sad": {
@@ -80,6 +121,16 @@
         140,
         140,
         240
+      ],
+      "sourceSampleMs": [
+        150,
+        290,
+        430,
+        570,
+        710,
+        850,
+        990,
+        1130
       ]
     },
     "waiting": {
@@ -92,23 +143,39 @@
         150,
         150,
         260
+      ],
+      "sourceSampleMs": [
+        135,
+        285,
+        435,
+        585,
+        735,
+        885
       ]
     },
     "working": {
       "row": 7,
-      "name": "舔右前爪",
+      "name": "舔右前爪 · 保留抬爪与落爪遮挡",
       "durationsMs": [
-        120,
-        120,
-        120,
-        120,
-        120,
-        220
+        140,
+        155,
+        190,
+        195,
+        155,
+        200
+      ],
+      "sourceSampleMs": [
+        130,
+        250,
+        422,
+        610,
+        808,
+        998
       ]
     },
     "review": {
       "row": 8,
-      "name": "趴睡 · 暖黑光影与全程闭眼轻呼吸",
+      "name": "持续闭眼趴睡 · 尾尖和前爪分界",
       "durationsMs": [
         150,
         150,
@@ -116,6 +183,14 @@
         150,
         150,
         280
+      ],
+      "sourceSampleMs": [
+        948,
+        1098,
+        1248,
+        1398,
+        1548,
+        1698
       ]
     }
   },
@@ -143,5 +218,24 @@
       337.5
     ],
     "note": "One static pose per direction; use idle for neutral."
+  },
+  "source": {
+    "repository": "SSTWRTG/Wisp-Combined",
+    "commit": "8bc14473a1ad88b4e942c918eca3d864ea024cb5",
+    "render": "approved offline renderer, particles=false",
+    "scale": 2.45,
+    "sourceAnchor": [
+      53,
+      91
+    ],
+    "cellAnchor": [
+      96,
+      203
+    ],
+    "gazeSampleMs": 1200,
+    "optionalNeutral": [
+      0,
+      6
+    ]
   }
 }

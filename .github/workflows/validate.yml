@@ -60,6 +60,7 @@ jobs:
                   for col in range(8):
                       box = (col * 192, row * 208, (col + 1) * 192, (row + 1) * 208)
                       occupied = alpha.crop(box).getbbox() is not None
-                      assert occupied == (col < count), f"row {row}, column {col}: unexpected transparency"
+                      neutral = spec.get("source", {}).get("optionalNeutral") == [row, col]
+                      assert occupied == (col < count or neutral), f"row {row}, column {col}: unexpected transparency"
           print(f"9 animation states, 16 directions, {sum(counts)} occupied cells validated")
           PY
